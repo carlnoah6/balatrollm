@@ -1,0 +1,34 @@
+# Memory & Previous Actions
+
+{% if history %}
+## Recent Decisions (oldest → newest)
+
+{% set max_history = 10 if history|length > 10 else history|length %}
+{% for entry in history[-max_history:] %}
+{{ loop.index }}. `{{ entry.method }}({{ entry.params }})` — {{ entry.reasoning }}
+{% endfor %}
+
+## Reflect Before Acting
+
+- What hand type am I building toward? Am I committed or still flexible?
+- Is my economy on track? (Target: $25+ by Ante 3 for max interest)
+- Are my jokers synergizing, or do I have dead slots?
+- Did my last few plays score enough, or am I falling behind the curve?
+{% else %}
+## Fresh Start
+
+No actions yet. Focus on:
+1. Identify the strongest hand type from your opening cards
+2. Commit early — scattered play loses to focused builds
+3. Save money for interest when possible
+{% endif %}
+
+{% if last_error_call_msg %}
+**ERROR**: Your last response was invalid: {{ last_error_call_msg }}
+Fix: respond with a proper tool call (valid function name + JSON arguments).
+{% endif %}
+
+{% if last_failed_call_msg %}
+**FAILED**: Your last tool call failed: {{ last_failed_call_msg }}
+Try a different action.
+{% endif %}
